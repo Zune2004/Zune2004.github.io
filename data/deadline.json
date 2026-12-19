@@ -1,7 +1,7 @@
 {
-  "next_gw": 16,
-  "deadline": "2026-12-19T11:00:00Z",
-  "current_gw": 15,
-  "current_avg": 55,
-  "current_top": 145
+  "next_gw": 17,
+  "deadline": "2026-12-26T11:00:00Z",
+  "current_gw": 16,
+  "current_avg": 0,
+  "current_top": null
 }
