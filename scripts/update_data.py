@@ -33,7 +33,7 @@ def fpl_snapshot():
                  for o, i in re.findall(r"OUT (\S[^(]*?)\s+\(.*?->\s+IN (\S[^\n]*?)\s{2,}\S{3} £", report)]
     cap = re.search(r"Captain: (.+?) \([\d.]+\)\s+Vice: (.+)", report)
     exp = re.search(r"STARTING XI \(expected ([\d.]+) pts", report)
-    chips = "hold all chips" if "hold all chips" in report else (re.search(r"->\s*(play [^\n]+)", report) or [None, "see report"])[1]
+    chips = "hold all chips" if "hold all chips" in report else (re.search(r"->\s*(play [^\n]+)", report, re.I) or [None, "see report"])[1].strip().lower()
     acc = list(csv.DictReader(io.StringIO(git("show", "origin/bot-state:accuracy.csv"))))
     return {
         "gw": gw,

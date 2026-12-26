@@ -1,37 +1,64 @@
 {
-  "gw": 8,
+  "gw": 16,
   "transfers": [
     {
-      "out": "Semenyo",
-      "in": "Stach"
+      "out": "Konsa",
+      "in": "Raya"
+    },
+    {
+      "out": "Van Hecke",
+      "in": "Ødegaard"
+    },
+    {
+      "out": "Robinson",
+      "in": "Hill"
+    },
+    {
+      "out": "Palmer",
+      "in": "Groß"
+    },
+    {
+      "out": "Cherki",
+      "in": "Muharemović"
+    },
+    {
+      "out": "Mbeumo",
+      "in": "Silva"
     }
   ],
   "captain": "Haaland",
-  "vice": "Rogers",
-  "expected": 57.6,
-  "chips": "hold all chips",
+  "vice": "Groß",
+  "expected": 61.5,
+  "chips": "play wildcard",
   "accuracy": [
     {
-      "gw": 6,
-      "mae": 1.049,
-      "spearman": 0.734,
-      "predicted": 51.2,
-      "actual": 84
+      "gw": 13,
+      "mae": 0.983,
+      "spearman": 0.767,
+      "predicted": 61.8,
+      "actual": 61
     },
     {
-      "gw": 7,
-      "mae": 1.063,
-      "spearman": 0.723,
-      "predicted": 61.3,
-      "actual": 55
+      "gw": 14,
+      "mae": 1.111,
+      "spearman": 0.76,
+      "predicted": 56.1,
+      "actual": 51
     },
     {
-      "gw": 8,
-      "mae": 1.117,
+      "gw": 15,
+      "mae": 1.116,
       "spearman": 0.726,
-      "predicted": 57.6,
+      "predicted": 57.1,
       "actual": 43
+    },
+    {
+      "gw": 16,
+      "mae": 1.014,
+      "spearman": 0.779,
+      "predicted": 61.5,
+      "actual": 68
     }
   ],
-  "updated": "30 Oct 2026"
+  "updated": "25 Dec 2026"
 }
