@@ -112,21 +112,16 @@
       const z = M.intercept + f.reduce((s, v, i) => s + v * M.coef[i], 0);
       return 1 / (1 + Math.exp(-z));
     };
-    const words = p => {
-      if (p >= 0.45) return 'about 1 time in 2';
-      const n = Math.round(1 / p);
-      return n > 200 ? 'almost never' : `about 1 time in ${n}`;
-    };
     const update = () => {
       const { x, d } = last;
       const head = $('demo-head').checked;
-      const p = xgOf(x, d, head);
+      const { number, words } = MatchdayBoard.describeChance(xgOf(x, d, head));
       ball.setAttribute('cx', x); ball.setAttribute('cy', d);
       aim.setAttribute('x1', x); aim.setAttribute('y1', d);
       cone.setAttribute('d', `M ${x} ${d} L 36 0 L 44 0 Z`);
-      $('demo-xg').innerHTML = `${p.toFixed(2)}<small>xG</small>`;
+      $('demo-xg').innerHTML = `${number}<small>xG</small>`;
       const dist = Math.round(Math.hypot(Math.max(d, 0.5), Math.abs(x - 40)));
-      $('demo-text').textContent = `${head ? 'A header' : 'A shot'} from ${dist} yards is scored ${words(p)}.`;
+      $('demo-text').textContent = `${head ? 'A header' : 'A shot'} from ${dist} yards is scored ${words}.`;
     };
     fetch('data/xg_demo.json').then(r => r.json()).then(m => {
       M = m;
@@ -145,34 +140,70 @@
 
   // ---------- matchday board ----------
   if ($('board')) {
-    const IST = { timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false };
-    fetch('data/deadline.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
-      set('b-gw', `GW${d.next_gw}`);
-      if (d.current_avg != null) { set('b-avg', `${d.current_avg} pts`); set('b-top', `GW${d.current_gw} · top score ${d.current_top}`); }
-      const end = new Date(d.deadline).getTime();
-      set('b-deadline', `${new Date(d.deadline).toLocaleString('en-IN', IST)} IST`);
-      const tick = () => {
-        let s = Math.max(0, Math.floor((end - Date.now()) / 1000));
-        if (!s) { set('b-count', 'LOCKED'); return; }
-        const dd = Math.floor(s / 86400); s %= 86400;
-        const p = n => String(n).padStart(2, '0');
-        set('b-count', `${dd ? dd + 'D ' : ''}${p(Math.floor(s / 3600))}:${p(Math.floor(s % 3600 / 60))}:${p(s % 60)}`);
-      };
-      tick(); setInterval(tick, 1000);
-    }).catch(() => set('b-deadline', 'Fixture list unavailable right now.'));
-
-    fetch('data/fpl.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
-      set('b-call', `Captain · GW${d.gw} call`);
-      set('b-cap', esc(d.captain));
-      set('b-transfer', d.transfers.length ? d.transfers.map(x => `${esc(x.out)} → ${esc(x.in)}`).join(', ') : 'Roll it');
-      set('b-chips', `Chips: ${esc(d.chips)}`);
-      const res = d.accuracy.find(a => a.gw === d.gw);
-      set('b-pts', res ? `${res.actual} pts` : `${d.expected} xP`);
-      set('b-pred', res ? `predicted ${Math.round(res.predicted)}` : 'expected points');
-      const rows = d.accuracy.map(a => `<div class="r"><span>GW${a.gw} · error ${a.mae.toFixed(2)} pts per player</span><span>XI ${Math.round(a.predicted)} → ${a.actual}</span></div>`).join('');
-      const card = $('live-acc'); card.classList.add('ok'); card.querySelector('.skeleton').remove();
-      card.insertAdjacentHTML('beforeend', `<div class="rows">${rows}</div><div class="meta">Points for the bot's eleven, predicted and actual, logged every gameweek. Updated ${esc(d.updated)}.</div>`);
-    }).catch(() => set('b-cap', 'N/A'));
+    const { matchday, deadlineStatus } = MatchdayBoard;
+    let fixtures, picks;
+    const text = (id, value) => { $(id).textContent = value; };
+    const readFeed = async name => {
+      try {
+        const response = await fetch(`data/${name}.json`, { cache: 'no-cache' });
+        return response.ok ? await response.json() : null;
+      } catch {
+        return null;
+      }
+    };
+    const renderDeadline = ({ deadlineLabel, gameweek, countdown, deadlineNote }) => {
+      text('b-gw-label', deadlineLabel);
+      text('b-gw', gameweek);
+      text('b-count', countdown);
+      text('b-deadline', deadlineNote);
+    };
+    const renderPicks = board => {
+      text('b-call', board.captainLabel);
+      text('b-cap', board.captain);
+      text('b-captain-note', board.captainNote);
+      text('b-transfer-label', board.transferLabel);
+      text('b-transfer', board.transfer);
+      text('b-chips', board.chips);
+      text('b-eleven-label', board.elevenLabel);
+      text('b-pts', board.eleven);
+      text('b-pred', board.prediction);
+      text('b-picks-note', board.picksNote);
+      $('b-picks-note').hidden = !board.picksNote;
+    };
+    readFeed('deadline').then(data => {
+      fixtures = data;
+      const board = matchday(fixtures, picks, Date.now());
+      renderDeadline(board);
+      text('b-avg', board.average);
+      text('b-top', board.top);
+      if (picks !== undefined) renderPicks(board);
+      if (board.countdown && board.countdown !== 'LOCKED') {
+        const timer = setInterval(() => {
+          const status = deadlineStatus(fixtures, Date.now());
+          if (status.countdown === 'LOCKED') {
+            renderDeadline(status);
+            clearInterval(timer);
+          } else {
+            text('b-count', status.countdown);
+          }
+        }, 1000);
+      }
+    });
+    readFeed('fpl').then(data => {
+      picks = data;
+      const board = matchday(fixtures, picks, Date.now());
+      renderPicks(board);
+      const card = $('live-acc');
+      const placeholder = card.querySelector('.skeleton');
+      if (!board.accuracy.length) {
+        placeholder.textContent = board.accuracyNote;
+        return;
+      }
+      const rows = board.accuracy.map(row => `<div class="r"><span>${esc(row.label)}</span><span>${esc(row.score)}</span></div>`).join('');
+      card.classList.add('ok');
+      placeholder.remove();
+      card.insertAdjacentHTML('beforeend', `<div class="rows">${rows}</div><div class="meta">${esc(board.accuracyNote)}</div>`);
+    });
 
     const XG = 'https://raw.githubusercontent.com/Zune2004/football-xg-lab/main/xg/season/matches.csv';
     Promise.all([

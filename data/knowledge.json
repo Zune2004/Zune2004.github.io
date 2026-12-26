@@ -11,7 +11,7 @@
   "entries": [
     {
       "id": "who",
-      "q": "who is zunnoon summary about him introduce yourself tell me about him overview",
+      "q": "who is zunnoon summary about him introduce yourself tell me about him overview live lives based city born from",
       "a": "Mohammed Zunnoon Aamir is a Forward Deployed Engineer at Digitech Evoqe in Chennai, India. He ships LLM products to production: tool-using agents with guardrails, RAG pipelines, and the React/TypeScript and Python systems around them. Before that he was an AI Intern at ZaryahX, working on the ZaryahPlus app. He finished his B.Tech in Computer Science at VIT Chennai in May 2026.",
       "src": "Model details"
     },
@@ -53,7 +53,7 @@
     },
     {
       "id": "safety",
-      "q": "how does he make ai safe principles approach philosophy responsible build systems",
+      "q": "how does he make ai safe principles approach philosophy responsible build systems hallucinations trust",
       "a": "Four rules he builds by: (1) rules decide and models explain, so verdicts and amounts come from deterministic code; (2) a person approves anything sent to a customer; (3) fail closed, so if a check can't run the answer is no; (4) evals gate releases, so a version only ships if safety, citation accuracy and quality clear fixed bars.",
       "src": "Safety & guardrails"
     },
@@ -83,7 +83,7 @@
     },
     {
       "id": "evals",
-      "q": "evaluation evals testing metrics benchmark how measure quality",
+      "q": "evaluation evals testing metrics benchmark how measure quality tests software",
       "a": "He treats evals as the unit tests of AI work: release gates with safety thresholds for his language-model work, labelled eval sets for agents, held-out tournaments and a paired bootstrap for the xG model, and gameweek-by-gameweek accuracy tracking for the FPL bot, shown live on this page.",
       "src": "Benchmarks · Live panel"
     },
@@ -134,7 +134,7 @@
     },
     {
       "id": "education",
-      "q": "education degree college university vit gpa cgpa graduated",
+      "q": "education degree college university vit gpa cgpa graduated graduate study studied student",
       "a": "B.Tech in Computer Science and Engineering from Vellore Institute of Technology, Chennai, September 2022 to May 2026, CGPA 8.1/10. Certifications include OCI 2024 AI Foundations Associate, Supervised Machine Learning, and SQL for Data Science.",
       "src": "Changelog · Education"
     },
@@ -146,7 +146,7 @@
     },
     {
       "id": "available",
-      "q": "open to roles hire available job hiring contact email reach relocate remote salary",
+      "q": "open to roles hire available job hiring contact email reach relocate remote salary relocation looking job open",
       "a": "Yes, he is open to AI engineering roles. The best way to reach him is email: mohammed.zunnoon.aamir.avaram@gmail.com. For questions about location, notice period or anything else practical, email him directly.",
       "src": "Contact"
     },

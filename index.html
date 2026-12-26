@@ -28,6 +28,7 @@
   <span class="status">Open to AI engineering roles</span>
   <nav aria-label="Sections">
     <a href="#about">About</a>
+    <a href="#results">Results</a>
     <a href="#matchday">Matchday</a>
     <a href="#projects">Projects</a>
     <a href="ideas.html">Ideas</a>
@@ -83,19 +84,36 @@
     <p class="more"><a href="ideas.html">See every idea I've had this year, including the ones I dropped</a></p>
   </section>
 
+  <section class="sec" id="results">
+    <h2>Results</h2>
+    <div class="table-scroll">
+      <table class="results">
+        <thead><tr><th>Result</th><th>What</th><th>Compared with</th></tr></thead>
+        <tbody>
+          <tr><td class="n">Top 13%</td><td><a href="#p-kaggle">RSNA knee abnormality detection, Kaggle</a></td><td class="muted">799th of 6,299 teams</td></tr>
+          <tr><td class="n">Top 16%</td><td><a href="#p-kaggle">Pokémon TCG AI Battle, Kaggle</a></td><td class="muted">1,085th of 6,807 teams</td></tr>
+          <tr><td class="n">0.228</td><td><a href="#p-xg">xG log loss on Euro 2024 (lower is better)</a></td><td class="muted">StatsBomb: 0.226</td></tr>
+          <tr><td class="n">2,231</td><td><a href="#p-fpl">FPL points over a full-season replay</a></td><td class="muted">Same bot using FPL's own predictions: 2,030</td></tr>
+          <tr><td class="n">0.97</td><td><a href="#p-fpl">FPL points error per player, 2025/26</a></td><td class="muted">FPL's own predictions: 1.09</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="sec" id="matchday">
     <h2>Matchday</h2>
-    <p class="sec-intro">My Fantasy Premier League bot and my xG data pipeline run on their own every day. This board shows what they're doing right now.</p>
+    <p class="sec-intro">My Fantasy Premier League bot and my xG data pipeline run on their own every day. This board shows the latest published results and their dates.</p>
     <div class="board" role="region" aria-label="Live scoreboard">
       <div class="board-grid" id="board">
-        <div class="cell"><div class="k">Next gameweek</div><div class="v" id="b-gw">--</div></div>
+        <div class="cell"><div class="k" id="b-gw-label">Next gameweek</div><div class="v" id="b-gw">--</div></div>
         <div class="cell wide"><div class="k">Deadline countdown</div><div class="v" id="b-count">--:--:--</div><div class="s" id="b-deadline">Loading the fixture list…</div></div>
         <div class="cell"><div class="k">Average score</div><div class="v" id="b-avg">--</div><div class="s" id="b-top"></div></div>
         <hr>
-        <div class="cell"><div class="k" id="b-call">Captain</div><div class="v sm" id="b-cap">--</div><div class="s">The bot's pick</div></div>
-        <div class="cell wide"><div class="k">Transfer</div><div class="v sm" id="b-transfer">--</div><div class="s" id="b-chips"></div></div>
-        <div class="cell"><div class="k">Bot's eleven</div><div class="v sm" id="b-pts">--</div><div class="s" id="b-pred"></div></div>
+        <div class="cell"><div class="k" id="b-call">Captain</div><div class="v sm" id="b-cap">--</div><div class="s" id="b-captain-note"></div></div>
+        <div class="cell wide"><div class="k" id="b-transfer-label">Transfer</div><div class="v sm" id="b-transfer">--</div><div class="s" id="b-chips"></div></div>
+        <div class="cell"><div class="k" id="b-eleven-label">Bot's eleven</div><div class="v sm" id="b-pts">--</div><div class="s" id="b-pred"></div></div>
         <hr>
+        <div class="ticker" id="b-picks-note" hidden></div>
         <div class="ticker" id="b-ticker">xG pipeline: loading today's matches…</div>
       </div>
     </div>
@@ -290,22 +308,6 @@
     </div>
   </section>
 
-  <section class="sec" id="results">
-    <h2>Results</h2>
-    <div class="table-scroll">
-      <table class="results">
-        <thead><tr><th>Result</th><th>What</th><th>Compared with</th></tr></thead>
-        <tbody>
-          <tr><td class="n">Top 13%</td><td>RSNA knee abnormality detection, Kaggle</td><td class="muted">799th of 6,299 teams</td></tr>
-          <tr><td class="n">Top 16%</td><td>Pokémon TCG AI Battle, Kaggle</td><td class="muted">1,085th of 6,807 teams</td></tr>
-          <tr><td class="n">0.228</td><td>xG log loss on Euro 2024 (lower is better)</td><td class="muted">StatsBomb: 0.226</td></tr>
-          <tr><td class="n">2,231</td><td>FPL points over a full-season replay</td><td class="muted">Same bot using FPL's own predictions: 2,030</td></tr>
-          <tr><td class="n">0.97</td><td>FPL points error per player, 2025/26</td><td class="muted">FPL's own predictions: 1.09</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
   <section class="sec" id="approach">
     <h2>How I build AI</h2>
     <div class="principles">
@@ -346,6 +348,7 @@
 </main>
 
 </div>
+<script src="assets/js/board.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 <script type="module" src="assets/js/ask.js"></script>
 </body>

@@ -2,46 +2,16 @@
 // Order of answerers: Chrome built-in model (if already on the device) > WebLLM (if the visitor loads it) > written answers.
 // Retrieval decides whether a question is in scope; a model only rephrases retrieved facts.
 
+import { createSearch } from './search.js';
+
 const $ = id => document.getElementById(id);
 const log = $('ask-log'), form = $('ask-form'), input = $('ask-input'), modeEl = $('ask-mode');
 const loadBtn = $('load-llm'), note = $('llm-note'), bar = $('llm-progress');
 
-const STOP = new Set('a an the is are was were be been of to in on for and or with what whats who how does do did his he him about me tell can could you your this that it its has have there any some please'.split(' '));
-const stem = w => w.replace(/(ing|ed|es|s)$/, '');
-const tokens = s => s.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(w => w && !STOP.has(w)).map(stem);
-
-let KB = null, docs = [], df = new Map(), avgLen = 0;
+let KB, search;
 let engine = null;       // WebLLM engine once loaded
 let nano = null;         // Chrome built-in model session
 const MODEL = 'Qwen2.5-0.5B-Instruct-q4f16_1-MLC';
-const MIN_SCORE = 1.2;   // below this, the question is treated as out of scope
-
-function index() {
-  docs = KB.entries.map(e => {
-    // the question keywords count double: they say what the entry is for
-    const t = [...tokens(e.q), ...tokens(e.q), ...tokens(e.a)];
-    const tf = new Map();
-    t.forEach(w => tf.set(w, (tf.get(w) || 0) + 1));
-    new Set(t).forEach(w => df.set(w, (df.get(w) || 0) + 1));
-    return { e, tf, len: t.length };
-  });
-  avgLen = docs.reduce((s, d) => s + d.len, 0) / docs.length;
-}
-
-function search(q, k = 3) {
-  const qt = [...new Set(tokens(q))];
-  const N = docs.length, k1 = 1.4, b = 0.7;
-  return docs.map(d => {
-    let s = 0;
-    for (const w of qt) {
-      const f = d.tf.get(w);
-      if (!f) continue;
-      const idf = Math.log(1 + (N - df.get(w) + 0.5) / (df.get(w) + 0.5));
-      s += idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * d.len / avgLen));
-    }
-    return { e: d.e, s };
-  }).filter(r => r.s > 0).sort((a, b) => b.s - a.s).slice(0, k);
-}
 
 function add(role, text, extra = {}) {
   const div = document.createElement('div');
@@ -73,9 +43,9 @@ async function answer(q) {
   add('me', q);
   const hits = search(q);
   const top = hits[0];
-  if (!top || top.s < MIN_SCORE) {
+  if (!top) {
     add('bot', `I only answer questions about Zunnoon's work, projects and skills. Try one of the suggestions below, or email ${KB.contact}.`,
-      { trace: `retrieval: no match above threshold → declined (no model called)` });
+      { trace: `retrieval: insufficient matching evidence → declined (no model called)` });
     return;
   }
   const trace = `retrieved: ${hits.map(h => h.e.id).join(', ')} (top score ${top.s.toFixed(1)})`;
@@ -155,7 +125,7 @@ async function loadWebLLM() {
     add('bot', 'The answer index failed to load. Please email ' + 'mohammed.zunnoon.aamir.avaram@gmail.com.');
     return;
   }
-  index();
+  search = createSearch(KB.entries);
   const sugg = $('ask-sugg');
   KB.suggestions.forEach(t => {
     const b = document.createElement('button');
