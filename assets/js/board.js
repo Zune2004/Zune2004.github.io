@@ -52,7 +52,7 @@
     const age = nextWeek - picks.gw;
     const current = age === 0;
     const past = age > 0;
-    const label = name => `${name} · ${gw}${past ? ' (last published call)' : current ? ' call' : ''}`;
+    const label = name => `${name} · ${gw}${past ? ' (last published call)' : current ? (picks.early ? ' early call' : ' call') : ''}`;
     const dated = picks.updated ? ` (updated ${picks.updated})` : '';
     const accuracy = (Array.isArray(picks.accuracy) ? picks.accuracy : []).filter(row =>
       validWeek(row?.gw) && [row.mae, row.actual, row.predicted].every(Number.isFinite));
@@ -62,12 +62,12 @@
       .map(move => `${move.out} → ${move.in}`);
     const transfer = transfers?.length === 0 ? 'Roll it' : moves?.join(', ') || 'Not available';
     return {
-      captainLabel: label('Captain'), captain: picks.captain, captainNote: current ? "The bot's pick" : '',
+      captainLabel: label('Captain'), captain: picks.captain, captainNote: current ? `The bot's ${picks.early ? 'early ' : ''}pick` : '',
       transferLabel: label('Transfer'), transfer, chips: picks.chips ? `Chips: ${picks.chips}` : '',
       elevenLabel: label("Bot's eleven"),
       eleven: result ? `${result.actual} pts` : Number.isFinite(picks.expected) ? `${picks.expected} xP` : 'Not available',
       prediction: result ? `predicted ${Math.round(result.predicted)}` : Number.isFinite(picks.expected) ? 'expected points' : '',
-      picksNote: `The bot's picks shown here are from ${gw}${past ? `, ${age} gameweek${age === 1 ? '' : 's'} ago` : ''}${dated}.`,
+      picksNote: `The bot's picks shown here are ${picks.early ? 'early picks for' : 'from'} ${gw}${past ? `, ${age} gameweek${age === 1 ? '' : 's'} ago` : ''}${dated}.${picks.early ? ' Its final picks can differ.' : ''}`,
       accuracyNote: accuracy.length
         ? `Points for the bot's eleven, predicted and actual, logged every gameweek.${picks.updated ? ` Updated ${picks.updated}.` : ''}`
         : 'Not available right now',

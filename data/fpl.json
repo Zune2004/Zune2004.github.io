@@ -1,35 +1,31 @@
 {
-  "gw": 16,
+  "gw": 18,
   "transfers": [
     {
-      "out": "Konsa",
+      "out": "Palmer",
       "in": "Raya"
-    },
-    {
-      "out": "Van Hecke",
-      "in": "Ødegaard"
     },
     {
       "out": "Robinson",
       "in": "Hill"
     },
     {
-      "out": "Palmer",
+      "out": "Mendy",
+      "in": "Silva"
+    },
+    {
+      "out": "Dewsbury-Hall",
       "in": "Groß"
     },
     {
       "out": "Cherki",
-      "in": "Muharemović"
-    },
-    {
-      "out": "Mbeumo",
-      "in": "Silva"
+      "in": "Gomez"
     }
   ],
   "captain": "Haaland",
-  "vice": "Groß",
-  "expected": 61.5,
-  "chips": "play wildcard",
+  "vice": "Rogers",
+  "expected": 56.7,
+  "chips": "play bench boost",
   "accuracy": [
     {
       "gw": 13,
@@ -60,5 +56,6 @@
       "actual": 68
     }
   ],
-  "updated": "25 Dec 2026"
+  "early": true,
+  "updated": "27 Dec 2026"
 }

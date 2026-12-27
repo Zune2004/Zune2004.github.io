@@ -35,6 +35,17 @@ test('equally dated and older bot calls have distinct labels and dated summaries
   assert.equal(current.eleven, '57.6 xP');
 });
 
+test('early picks say that they are early, before and after the deadline', async () => {
+  const { matchday } = await board();
+  const early = { ...picks, gw: 17, early: true };
+  const now = matchday(deadline, early, ahead);
+  assert.equal(now.captainLabel, 'Captain · GW17 early call');
+  assert.equal(now.captainNote, "The bot's early pick");
+  assert.equal(now.picksNote, "The bot's picks shown here are early picks for GW17 (updated 10 Nov 2026). Its final picks can differ.");
+  assert.equal(matchday({ ...deadline, next_gw: 18 }, early, ahead).picksNote,
+    "The bot's picks shown here are early picks for GW17, 1 gameweek ago (updated 10 Nov 2026). Its final picks can differ.");
+});
+
 test('deadline counts down, locks at expiry, and reports the time it passed', async () => {
   const { matchday } = await board();
   const upcoming = matchday(deadline, picks, ahead);
