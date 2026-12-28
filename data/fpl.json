@@ -2,30 +2,30 @@
   "gw": 18,
   "transfers": [
     {
-      "out": "Palmer",
-      "in": "Raya"
-    },
-    {
-      "out": "Robinson",
+      "out": "Konsa",
       "in": "Hill"
     },
     {
-      "out": "Mendy",
+      "out": "Robinson",
       "in": "Silva"
     },
     {
       "out": "Dewsbury-Hall",
-      "in": "Groß"
+      "in": "Gomez"
     },
     {
       "out": "Cherki",
-      "in": "Gomez"
+      "in": "B.Fernandes"
+    },
+    {
+      "out": "Isak",
+      "in": "Calvert-Lewin"
     }
   ],
-  "captain": "Haaland",
-  "vice": "Rogers",
-  "expected": 56.7,
-  "chips": "play bench boost",
+  "captain": "B.Fernandes",
+  "vice": "Haaland",
+  "expected": 59.3,
+  "chips": "play wildcard",
   "accuracy": [
     {
       "gw": 13,
@@ -57,5 +57,5 @@
     }
   ],
   "early": true,
-  "updated": "27 Dec 2026"
+  "updated": "28 Dec 2026"
 }
