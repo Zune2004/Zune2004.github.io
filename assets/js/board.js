@@ -40,7 +40,7 @@
   }
 
   function picksStatus(picks, nextWeek) {
-    if (!validWeek(picks?.gw) || typeof picks.captain !== 'string' || !picks.captain.trim()) {
+    if (!validWeek(picks?.gw)) {
       return {
         captainLabel: 'Captain', captain: 'Not available', captainNote: '',
         transferLabel: 'Transfer', transfer: 'Not available', chips: '',
@@ -65,9 +65,10 @@
     const squad = chipName && Array.isArray(picks.chipSquad) && picks.chipSquad.length > 0 &&
       picks.chipSquad.every(name => typeof name === 'string') ? picks.chipSquad : null;
     const chip = chipName ? ` without the ${chipName}` : '';
-    const captainNote = current ? `The bot's ${picks.early ? 'early ' : ''}pick` : '';
+    const captain = typeof picks.captain === 'string' && picks.captain.trim() ? picks.captain : null;
+    const captainNote = captain && current ? `The bot's ${picks.early ? 'early ' : ''}pick` : '';
     return {
-      captainLabel: label('Captain'), captain: picks.captain,
+      captainLabel: captain ? label('Captain') : 'Captain', captain: captain || 'Not available',
       captainNote: squad && !squad.includes(picks.captain) && captainNote ? `${captainNote}${chip}` : captainNote,
       transferLabel: label(squad ? (chipName === 'wildcard' ? 'Wildcard squad' : 'Free hit squad') : chipName ? `Transfer${chip}` : 'Transfer'),
       transfer: squad ? squad.join(', ') : transfer, chips: picks.chips ? `Chips: ${picks.chips}` : '',

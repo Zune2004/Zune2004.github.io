@@ -23,11 +23,11 @@ def git(*args):
 
 
 def chip_call(report):
-    chips = "hold all chips" if "hold all chips" in report else (re.search(r"->\s*(play [^\n]+)", report, re.I) or [None, "see report"])[1].strip().lower().replace("bboost", "bench boost").replace("3xc", "triple captain").replace("freehit", "free hit")
+    chips = "hold all chips" if "hold all chips" in report else (re.search(r"->[ \t]*(play [^\n]+)", report, re.I) or [None, "see report"])[1].strip().lower().replace("bboost", "bench boost").replace("3xc", "triple captain").replace("freehit", "free hit")
     name = {"play wildcard": "wildcard", "play free hit": "freehit"}.get(chips)
     squad = None
     if name:
-        line = re.search(rf"^\s*{name} squad:\s*(.+)$", report, re.M)
+        line = re.search(rf"^[ \t]*{name} squad:[ \t]*(.+)$", report, re.M)
         if line:
             names = [n.strip() for n in line.group(1).split(",") if n.strip()]
             squad = names or None
@@ -43,8 +43,8 @@ def fpl_snapshot(early_report=None):
     report = early_report or git("show", f"origin/bot-state:{finals[-1]}")
     gw = int(re.search(r"=== GW(\d+)", report).group(1))
     transfers = [{"out": o.strip(), "in": i.strip()}
-                 for o, i in re.findall(r"OUT (\S[^(]*?)\s+\(.*?->\s+IN (\S[^\n]*?)\s{2,}\S{3} £", report)]
-    cap = re.search(r"Captain: (.+?) \([\d.]+\)\s+Vice: (.+)", report)
+                 for o, i in re.findall(r"OUT (\S[^(\r\n]*?)[ \t]+\(.*?->[ \t]+IN (\S[^\n]*?)[ \t]{2,}\S{3} £", report)]
+    cap = re.search(r"Captain: (.+?) \([\d.]+\)[ \t]+Vice: (.+)", report)
     exp = re.search(r"STARTING XI \(expected ([\d.]+) pts", report)
     chips, squad = chip_call(report)
     acc = list(csv.DictReader(io.StringIO(git("show", "origin/bot-state:accuracy.csv"))))

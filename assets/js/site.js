@@ -208,15 +208,16 @@
     const XG = 'https://raw.githubusercontent.com/Zune2004/football-xg-lab/main/xg/season/matches.csv';
     Promise.all([
       fetch(XG).then(r => { if (!r.ok) throw 0; return r.text(); }),
-      fetch('https://api.github.com/repos/Zune2004/football-xg-lab/commits?per_page=1').then(r => r.ok ? r.json() : []).catch(() => []),
+      fetch('https://api.github.com/repos/Zune2004/football-xg-lab/commits?path=xg/season/matches.csv&per_page=1').then(r => r.ok ? r.json() : []).catch(() => []),
     ]).then(([csv, commits]) => {
       const [head, ...lines] = csv.trim().split(/\r?\n/);
       const cols = head.split(','), ix = n => cols.indexOf(n);
       const done = lines.map(l => l.split(',')).filter(c => c[ix('complete')] === '1');
       const games = done.slice(-4).reverse().map(c =>
         `<span>${esc(c[ix('home')])} <b>${c[ix('home_goals')]}–${c[ix('away_goals')]}</b> ${esc(c[ix('away')])} <span style="opacity:.7">xG ${c[ix('home_xg_lite')]}–${c[ix('away_xg_lite')]}</span></span>`).join('');
-      const when = commits[0] ? `last run ${ago(commits[0].commit.author.date)}` : 'runs daily';
-      set('b-ticker', `<span><b>xG pipeline</b> · ${done.length} matches · ${when}</span>${games}`);
+      const date = commits?.[0]?.commit?.author?.date;
+      const when = Number.isFinite(Date.parse(date)) ? ` · results updated ${ago(date)}` : '';
+      set('b-ticker', `<span><b>xG pipeline</b> · ${done.length} matches${when}</span>${games}`);
     }).catch(() => set('b-ticker', 'xG pipeline: GitHub is unreachable right now.'));
 
     fetch('https://api.github.com/users/Zune2004/events/public?per_page=40').then(r => { if (!r.ok) throw 0; return r.json(); }).then(ev => {
