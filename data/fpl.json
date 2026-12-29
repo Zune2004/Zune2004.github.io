@@ -3,7 +3,7 @@
   "transfers": [
     {
       "out": "Konsa",
-      "in": "Hill"
+      "in": "De Cuyper"
     },
     {
       "out": "Robinson",
@@ -11,7 +11,7 @@
     },
     {
       "out": "Dewsbury-Hall",
-      "in": "Gomez"
+      "in": "Groß"
     },
     {
       "out": "Cherki",
@@ -19,7 +19,7 @@
     },
     {
       "out": "Isak",
-      "in": "Calvert-Lewin"
+      "in": "Delap"
     }
   ],
   "captain": "B.Fernandes",
@@ -27,13 +27,6 @@
   "expected": 59.3,
   "chips": "play wildcard",
   "accuracy": [
-    {
-      "gw": 13,
-      "mae": 0.983,
-      "spearman": 0.767,
-      "predicted": 61.8,
-      "actual": 61
-    },
     {
       "gw": 14,
       "mae": 1.111,
@@ -54,8 +47,14 @@
       "spearman": 0.779,
       "predicted": 61.5,
       "actual": 68
+    },
+    {
+      "gw": 17,
+      "mae": 1.007,
+      "spearman": 0.767,
+      "predicted": 60.8,
+      "actual": 58
     }
   ],
-  "early": true,
-  "updated": "28 Dec 2026"
+  "updated": "29 Dec 2026"
 }
