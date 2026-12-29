@@ -26,6 +26,23 @@
   "vice": "Haaland",
   "expected": 59.3,
   "chips": "play wildcard",
+  "chipSquad": [
+    "Raya",
+    "Havertz",
+    "Rogers",
+    "Petrović",
+    "Hill",
+    "Thiago",
+    "De Cuyper",
+    "Groß",
+    "Kostoulas",
+    "Neto",
+    "Egan",
+    "Szoboszlai",
+    "B.Fernandes",
+    "Hall",
+    "Silva"
+  ],
   "accuracy": [
     {
       "gw": 14,

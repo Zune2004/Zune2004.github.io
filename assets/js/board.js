@@ -61,12 +61,19 @@
     const moves = transfers?.filter(move => move && typeof move.out === 'string' && typeof move.in === 'string')
       .map(move => `${move.out} → ${move.in}`);
     const transfer = transfers?.length === 0 ? 'Roll it' : moves?.join(', ') || 'Not available';
+    const chipName = { 'play wildcard': 'wildcard', 'play free hit': 'free hit' }[picks.chips];
+    const squad = chipName && Array.isArray(picks.chipSquad) && picks.chipSquad.length > 0 &&
+      picks.chipSquad.every(name => typeof name === 'string') ? picks.chipSquad : null;
+    const chip = chipName ? ` without the ${chipName}` : '';
+    const captainNote = current ? `The bot's ${picks.early ? 'early ' : ''}pick` : '';
     return {
-      captainLabel: label('Captain'), captain: picks.captain, captainNote: current ? `The bot's ${picks.early ? 'early ' : ''}pick` : '',
-      transferLabel: label('Transfer'), transfer, chips: picks.chips ? `Chips: ${picks.chips}` : '',
+      captainLabel: label('Captain'), captain: picks.captain,
+      captainNote: squad && !squad.includes(picks.captain) && captainNote ? `${captainNote}${chip}` : captainNote,
+      transferLabel: label(squad ? (chipName === 'wildcard' ? 'Wildcard squad' : 'Free hit squad') : chipName ? `Transfer${chip}` : 'Transfer'),
+      transfer: squad ? squad.join(', ') : transfer, chips: picks.chips ? `Chips: ${picks.chips}` : '',
       elevenLabel: label("Bot's eleven"),
       eleven: result ? `${result.actual} pts` : Number.isFinite(picks.expected) ? `${picks.expected} xP` : 'Not available',
-      prediction: result ? `predicted ${Math.round(result.predicted)}` : Number.isFinite(picks.expected) ? 'expected points' : '',
+      prediction: result ? `predicted ${Math.round(result.predicted)}${chip}` : Number.isFinite(picks.expected) ? `expected points${chip}` : '',
       picksNote: `The bot's picks shown here are ${picks.early ? 'early picks for' : 'from'} ${gw}${past ? `, ${age} gameweek${age === 1 ? '' : 's'} ago` : ''}${dated}.${picks.early ? ' Its final picks can differ.' : ''}`,
       accuracyNote: accuracy.length
         ? `Points for the bot's eleven, predicted and actual, logged every gameweek.${picks.updated ? ` Updated ${picks.updated}.` : ''}`

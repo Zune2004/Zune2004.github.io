@@ -22,6 +22,18 @@ def git(*args):
     return subprocess.run(["git", "-C", str(FPL), *args], capture_output=True, text=True, encoding="utf-8", check=True).stdout
 
 
+def chip_call(report):
+    chips = "hold all chips" if "hold all chips" in report else (re.search(r"->\s*(play [^\n]+)", report, re.I) or [None, "see report"])[1].strip().lower().replace("bboost", "bench boost").replace("3xc", "triple captain").replace("freehit", "free hit")
+    name = {"play wildcard": "wildcard", "play free hit": "freehit"}.get(chips)
+    squad = None
+    if name:
+        line = re.search(rf"^\s*{name} squad:\s*(.+)$", report, re.M)
+        if line:
+            names = [n.strip() for n in line.group(1).split(",") if n.strip()]
+            squad = names or None
+    return chips, squad
+
+
 def fpl_snapshot(early_report=None):
     """early_report: text of a report made before the bot's final one; the board then says "early picks"."""
     git("fetch", "-q", "origin", "bot-state")
@@ -34,7 +46,7 @@ def fpl_snapshot(early_report=None):
                  for o, i in re.findall(r"OUT (\S[^(]*?)\s+\(.*?->\s+IN (\S[^\n]*?)\s{2,}\S{3} £", report)]
     cap = re.search(r"Captain: (.+?) \([\d.]+\)\s+Vice: (.+)", report)
     exp = re.search(r"STARTING XI \(expected ([\d.]+) pts", report)
-    chips = "hold all chips" if "hold all chips" in report else (re.search(r"->\s*(play [^\n]+)", report, re.I) or [None, "see report"])[1].strip().lower().replace("bboost", "bench boost").replace("3xc", "triple captain").replace("freehit", "free hit")
+    chips, squad = chip_call(report)
     acc = list(csv.DictReader(io.StringIO(git("show", "origin/bot-state:accuracy.csv"))))
     return {
         "gw": gw,
@@ -43,6 +55,7 @@ def fpl_snapshot(early_report=None):
         "vice": cap.group(2).strip(),
         "expected": float(exp.group(1)),
         "chips": chips,
+        **({"chipSquad": squad} if squad is not None else {}),
         "accuracy": [{"gw": int(r["GW"]), "mae": float(r["MAE"]), "spearman": float(r["spearman"]),
                       "predicted": float(r["our_xi_predicted"]), "actual": int(float(r["our_xi_actual"]))}
                      for r in acc[-4:]],
