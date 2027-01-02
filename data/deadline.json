@@ -2,6 +2,6 @@
   "next_gw": 20,
   "deadline": "2027-01-05T18:00:00Z",
   "current_gw": 19,
-  "current_avg": 0,
-  "current_top": null
+  "current_avg": 5,
+  "current_top": 65
 }
